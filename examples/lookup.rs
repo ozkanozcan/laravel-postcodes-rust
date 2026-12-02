@@ -1,7 +1,7 @@
 //! Install a country from a GeoNames file and look postal codes up, in an in-memory SQLite database.
 //!
 //! ```shell
-//! cargo run --example lookup --features lookup
+//! cargo run --example lookup --features lookup,sqlite
 //! ```
 //!
 //! This example serves a tiny file from a local server so it needs no network. In a real application run

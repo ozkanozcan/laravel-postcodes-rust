@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0] - 2026-12-02
+
+### Changed
+
+- The `lookup` feature no longer forces the SQLite backend. **Breaking for `lookup` users who relied on it:** add one of the new features `sqlite`, `postgres` or `mysql` next to `lookup` (or enable a backend on `laravel-rust` yourself), because `laravel-rust` 0.1.4 does not compile its `database` feature without a backend. `database-postgres` and `database-mysql` stay as aliases. The crate's tests keep using the in-memory SQLite through a dev-dependency. This release should be versioned 0.2.0.
+
 ## 0.1.0 - 2026-12-02
 
 First release. Beta: Laravel Rust is pre-1.0.

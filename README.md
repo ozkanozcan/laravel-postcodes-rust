@@ -105,11 +105,11 @@ corrected by hand; see `data/SOURCES.md`.
 ## Lookup (feature `lookup`)
 
 ```toml
-laravel-postcodes = { version = "0.1", features = ["lookup"] }
+laravel-postcodes = { version = "0.1", features = ["lookup", "sqlite"] }
 ```
 
-The feature enables the SQLite backend on `laravel-rust` (the framework needs one to compile; the tests use it); enable
-your own with `database-postgres` or `database-mysql`. Create the tables and install countries:
+The lookup needs a database backend: add `sqlite`, `postgres` or `mysql` next to `lookup` (the framework needs one to
+compile). Create the tables and install countries:
 
 ```shell
 laravel migrate
@@ -150,15 +150,26 @@ The downloaded files are untrusted data: the size of the download and of the unp
 | Feature | Default | Adds |
 | --- | --- | --- |
 | `laravel` | yes | Config section, provider, `PostalCode` rule, `PostcodeFormatter`. |
-| `lookup` | no | Tables, `postcodes:install`, `postcodes:status`, `PostcodeLookup`, the GeoNames download. |
-| `database-postgres`, `database-mysql` | no | `lookup` on that backend. |
+| `lookup` | no | Tables, `postcodes:install`, `postcodes:status`, `PostcodeLookup`, the GeoNames download. Enables `laravel-rust/database` but no backend. |
+| `sqlite` | no | `lookup` on the SQLite backend of `laravel-rust`. |
+| `postgres` | no | `lookup` on the PostgreSQL backend. |
+| `mysql` | no | `lookup` on the MySQL backend. |
+
+`laravel-rust` 0.1.4 does not compile its `database` feature without a backend, so use `lookup` together with one of
+`sqlite`, `postgres`, `mysql` (or a backend you enable on `laravel-rust` yourself):
+
+```toml
+laravel-postcodes = { version = "0.1", features = ["postgres"] }
+```
+
+(`database-postgres` and `database-mysql` still work as aliases.)
 
 ## Testing
 
 ```shell
 cargo test
 cargo test --no-default-features
-cargo test --features lookup
+cargo test --features lookup,sqlite
 ```
 
 Tests never touch the network: the GeoNames import runs against a `wiremock` server serving a small zip file, into an

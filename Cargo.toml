@@ -1,0 +1,75 @@
+[package]
+name = "laravel-postcodes"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Postal code validation, formatting and an optional GeoNames lookup for Laravel Rust"
+repository = "https://github.com/ozkanozcan/laravel-postcodes-rust"
+documentation = "https://docs.rs/laravel-postcodes"
+readme = "README.md"
+keywords = ["laravel", "postcode", "postal-code", "zip-code", "ozsuite"]
+categories = ["web-programming", "text-processing"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "data/**",
+    "database/**",
+    "build.rs",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, validation rules and the formatter helper.
+laravel = ["dep:laravel-rust", "dep:serde"]
+# The optional lookup: GeoNames import into the application database (`postcodes:install`), find, search and nearby.
+# The framework's `database` feature does not compile without a backend in 0.1.4, so this enables the SQLite backend
+# (also used by the tests). An application enables its own backend on `laravel-rust`.
+lookup = [
+    "laravel",
+    "dep:reqwest",
+    "dep:rustls",
+    "dep:tokio",
+    "dep:tracing",
+    "dep:zip",
+    "dep:httpdate",
+    "laravel-rust/database-sqlite",
+]
+database-postgres = ["lookup", "laravel-rust/database-postgres"]
+database-mysql = ["lookup", "laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+regex = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"], optional = true }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"], optional = true }
+tokio = { version = "1", features = ["fs", "io-util", "rt", "sync", "time"], optional = true }
+tracing = { version = "0.1", optional = true }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"], optional = true }
+httpdate = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["laravel"]
+
+[[example]]
+name = "lookup"
+required-features = ["lookup"]

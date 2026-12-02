@@ -1,0 +1,31 @@
+laravel-postcodes
+Copyright (c) 2026 Özkan Özcan, MIT License (see LICENSE).
+
+This product bundles and downloads third-party data. The attribution below is required by the licenses of that data.
+
+1. Postal code formats (data/rules.tsv)
+
+   Derived from:
+
+   - Google's address metadata, the data of the libaddressinput project
+     (https://github.com/google/libaddressinput, served at https://chromium-i18n.appspot.com/ssl-address/data).
+     The project states: "Source code licensed under the Apache 2.0. Data licensed under the CC-BY 4.0."
+     Data (c) Google, licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+   - GeoNames, countryInfo.txt (https://download.geonames.org/export/dump/countryInfo.txt) and the GeoNames
+     postal code readme (https://download.geonames.org/export/zip/readme.txt). Licensed under CC BY 4.0,
+     https://creativecommons.org/licenses/by/4.0/. Credit: GeoNames, https://www.geonames.org
+
+   Changes: only the postal code relevant fields were kept (pattern, examples, display format, country name);
+   regular expressions were reviewed and some corrected by hand; countries without a postal code system were
+   marked. The full list of changes is in data/SOURCES.md. The changed data in this package is licensed under
+   CC BY 4.0 as well.
+
+2. Postal code lookup (feature `lookup`)
+
+   The `postcodes:install` command downloads postal code files at runtime from
+   https://download.geonames.org/export/zip/ . That data is (c) GeoNames, licensed under CC BY 4.0. If your
+   application shows it, give credit to GeoNames (a link to https://www.geonames.org is enough). The data is
+   provided "as is" without warranty.
+
+   This package never downloads or reads GB_full.csv.zip, which GeoNames documents as containing Royal Mail data
+   (Royal Mail copyright and database right). For the United Kingdom only GB.zip (outward codes) is used.

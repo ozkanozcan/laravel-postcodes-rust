@@ -20,6 +20,8 @@ use crate::integration::formatter::PostcodeFormatter;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct PostcodesServiceProvider;
 
+::laravel::db::migrations!(fn migrations = "database/migrations");
+
 impl ServiceProvider for PostcodesServiceProvider {
     fn config(&self, config: &mut Config, env: &Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
@@ -27,7 +29,7 @@ impl ServiceProvider for PostcodesServiceProvider {
 
     fn register(&self, app: &mut Registrar) {
         #[cfg(feature = "lookup")]
-        app.migrations().add(::laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         app.singleton(async |app| {
             Ok(PostcodeFormatter::from_config(

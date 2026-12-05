@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0] - 2026-12-05
+
+### Changed
+
+- **Breaking:** the `laravel` feature now requires Laravel Rust 0.2 (`laravel-rust = "0.2"`). Laravel Rust
+  0.2 changed how embedded migrations are declared, so this release no longer builds against 0.1. Applications
+  on Laravel Rust 0.1 stay on the previous release. The framework-independent core is unchanged.
+
 ## [0.2.0] - 2026-12-02
 
 ### Changed

@@ -20,6 +20,7 @@ use crate::integration::formatter::PostcodeFormatter;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct PostcodesServiceProvider;
 
+#[cfg(feature = "lookup")]
 ::laravel::db::migrations!(fn migrations = "database/migrations");
 
 impl ServiceProvider for PostcodesServiceProvider {

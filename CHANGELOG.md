@@ -1,6 +1,8 @@
 # Changelog
 
-## [0.3.0] - 2026-12-05
+## [0.3.1] - 2026-12-05
+
+Version 0.3.0 was tagged but never published to crates.io: it did not build without the `lookup` feature.
 
 ### Changed
 

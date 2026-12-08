@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-12-09
+
+### Changed
+
+- Requires Laravel Rust 0.3 (`laravel-rust = "0.3"`), which replaced sqlx with its own database drivers. The
+  integration uses the renamed `laravel::db` types (`Transaction`, `Connection`, `Row`). Applications on Laravel
+  Rust 0.2 or older stay on the previous release of this package.
+
 ## [0.3.1] - 2026-12-05
 
 Version 0.3.0 was tagged but never published to crates.io: it did not build without the `lookup` feature.

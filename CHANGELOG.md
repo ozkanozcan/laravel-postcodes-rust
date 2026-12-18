@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.0] - 2026-12-18
+
+### Changed
+
+- Requires Laravel Rust 0.4 (`laravel-rust = "0.4"`). Laravel Rust 0.4 made `InputValue` an opaque type, so the
+  `PostalCode` rule now reads the submitted value through `as_str()` and `as_number()`, and `one_of` takes an array
+  in `#[validate]` attributes (the README, the rule documentation and the `app` example use `one_of(["DE", "NL"])`).
+  The public API of this package is unchanged. Applications on Laravel Rust 0.3 stay on the previous release of this
+  package.
+
 ## [0.4.0] - 2026-12-09
 
 ### Changed

@@ -14,7 +14,7 @@ use laravel_postcodes::{PostalCode, PostcodeFormatter, PostcodesServiceProvider}
 #[laravel::input]
 #[validate(anyone)]
 pub struct Address {
-    #[validate(required, one_of("DE", "NL", "GB"))]
+    #[validate(required, one_of(["DE", "NL", "GB"]))]
     country: String,
     #[validate(required, PostalCode::from_field("country"))]
     postal_code: String,

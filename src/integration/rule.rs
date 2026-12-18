@@ -1,4 +1,4 @@
-use ::laravel::validation::{Field, InputValue, Message, RuleError, ValidationRule};
+use ::laravel::validation::{Field, Message, RuleError, ValidationRule};
 
 use crate::rules::country;
 
@@ -16,7 +16,7 @@ enum Source {
 /// #[laravel::input]
 /// #[validate(anyone)]
 /// pub struct Address {
-///     #[validate(required, one_of("DE", "NL", "BE"))]
+///     #[validate(required, one_of(["DE", "NL", "BE"]))]
 ///     country: String,
 ///     // Against one country,
 ///     #[validate(required, PostalCode::for_country("DE"))]
@@ -117,10 +117,11 @@ impl PostalCode {
 
 impl ValidationRule for PostalCode {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
-        let Some(code) = field.value.and_then(|value| match value {
-            InputValue::String(text) => Some(text.clone()),
-            InputValue::Number(number) => Some(number.to_string()),
-            _ => None,
+        let Some(code) = field.value.and_then(|value| {
+            value
+                .as_str()
+                .map(str::to_owned)
+                .or_else(|| value.as_number().map(ToString::to_string))
         }) else {
             return Err(field.reject("The :attribute must be a valid postal code."));
         };

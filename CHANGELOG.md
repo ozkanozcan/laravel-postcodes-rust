@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1] - 2026-12-25
+
+### Changed
+
+- Accept Laravel Rust 0.5 as well as 0.4 (`laravel-rust = ">=0.4, <0.6"`). No code changes; the package builds
+  and its tests pass on 0.5.
+
 ## [0.5.0] - 2026-12-18
 
 ### Changed
